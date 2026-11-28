@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Copy Media URLs",
+  "version": "4.0",
+  "description": "Popup listing the media requests on the current tab: pick which to download or copy.",
+  "background": { "service_worker": "background.js" },
+  "permissions": ["webRequest", "webNavigation", "storage", "downloads", "offscreen", "clipboardWrite"],
+  "host_permissions": ["<all_urls>"],
+  "action": { "default_title": "Media on this tab", "default_popup": "popup.html" },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Ctrl+Shift+U", "mac": "Command+Shift+U" },
+      "description": "Open the media list"
+    },
+    "copy-media-urls": {
+      "suggested_key": { "default": "Ctrl+Shift+Y", "mac": "Command+Shift+Y" },
+      "description": "Copy all media URLs on this tab"
+    }
+  }
+}
